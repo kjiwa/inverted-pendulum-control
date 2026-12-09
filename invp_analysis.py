@@ -20,7 +20,7 @@ estimator_poles = [-5, -5 + 1e-12]
 # Phase portrait of the uncontrolled system
 dt = 1e-3
 theta0, dtheta0 = np.vstack(
-    map(np.ravel, np.meshgrid(np.linspace(np.deg2rad(31), np.deg2rad(35), 20), np.linspace(-0.125, 0.125, 20))))
+    tuple(map(np.ravel, np.meshgrid(np.linspace(np.deg2rad(31), np.deg2rad(35), 20), np.linspace(-0.125, 0.125, 20)))))
 theta1, dtheta1 = [], []
 for i, j in zip(theta0, dtheta0):
     plant = invp.InvertedPendulumPlant(mass, length, friction, [i, j])
@@ -37,6 +37,7 @@ plt.ylabel('$\\dot{\\theta}$ (rad/s)')
 plt.tight_layout()
 
 # Phase portrait of the controlled system
+theta1, dtheta1 = [], []
 for i, j in zip(theta0, dtheta0):
     plant = invp.InvertedPendulumPlant(mass, length, friction, [i, j])
     controlled_plant = invp.ControlledInvertedPendulumPlant(plant, x_eq, u_eq, y_eq, controller_poles, estimator_poles)
